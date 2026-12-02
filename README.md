@@ -22,3 +22,7 @@ https://localhost:3000 {
   reverse_proxy 127.0.0.1:3100
 }
 ```
+
+## Add to an existing application
+
+Copy the Nitro routes under server/routes and use the account page’s request-scoped API call in your protected page. Add the pinned server helper dependency from package.json. Keep the server credential outside Nuxt public runtime configuration.
