@@ -2,6 +2,12 @@
 const { data: customer, error } = await useFetch("/api/me", {
   cache: "no-store",
 });
+if (error.value && error.value.statusCode !== 401) {
+  throw createError({
+    statusCode: error.value.statusCode || 503,
+    statusMessage: "The protected API is unavailable",
+  });
+}
 if (error.value || !customer.value) {
   const event = useRequestEvent();
   if (event) setResponseStatus(event, 401, "Access denied");
