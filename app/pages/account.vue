@@ -2,11 +2,20 @@
 const { data: customer, error } = await useFetch("/api/me", {
   cache: "no-store",
 });
-if (error.value || !customer.value)
-  throw createError({ statusCode: 401, statusMessage: "Access denied" });
+if (error.value || !customer.value) {
+  const event = useRequestEvent();
+  if (event) setResponseStatus(event, 401, "Access denied");
+}
 </script>
 <template>
-  <main>
+  <main v-if="error || !customer">
+    <h1>Access denied</h1>
+    <form action="/refresh" method="post">
+      <button>Refresh session</button>
+    </form>
+    <form action="/login" method="post"><button>Sign in again</button></form>
+  </main>
+  <main v-else>
     <h1>Your account</h1>
     <p>
       Signed in as <code>{{ customer.subject }}</code>
